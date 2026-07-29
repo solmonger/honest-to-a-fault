@@ -1,0 +1,130 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/Users/operator/Desktop/emotions-playground/.venv-pytorch/bin/python",
+        "/Users/operator/openclaw-infra/scripts/lib/shed_lease.py",
+        "arm",
+        "--labels",
+        "com.openclaw.llama-embedding,com.openclaw.rag-server,com.openclaw.emotions-playground",
+        "--minutes",
+        "240",
+        "--owner",
+        "emotions-playground step11_8b_onset",
+        "--reason",
+        "8B onset run reserves unified memory"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootout",
+        "gui/502/com.openclaw.llama-embedding"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootout",
+        "gui/502/com.openclaw.rag-server"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootout",
+        "gui/502/com.openclaw.emotions-playground"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/operator/Desktop/emotions-playground/.venv-pytorch/bin/python",
+        "/Users/operator/openclaw-infra/scripts/lib/shed_lease.py",
+        "clear"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootstrap",
+        "gui/502",
+        "/Users/operator/Library/LaunchAgents/com.openclaw.llama-embedding.plist"
+      ],
+      "returncode": 5,
+      "stderr": "Bootstrap failed: 5: Input/output error\nTry re-running the command as root for richer errors."
+    },
+    {
+      "argv": [
+        "launchctl",
+        "kickstart",
+        "-k",
+        "gui/502/com.openclaw.llama-embedding"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootstrap",
+        "gui/502",
+        "/Users/operator/Library/LaunchAgents/com.openclaw.rag-server.plist"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "launchctl",
+        "bootstrap",
+        "gui/502",
+        "/Users/operator/Library/LaunchAgents/com.openclaw.emotions-playground.plist"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "health": {
+    "8091": {
+      "status": "ok"
+    },
+    "8094": {
+      "embed_ok": true,
+      "lancedb_rows": 63512,
+      "probe_age_s": null,
+      "reranker_error": "probe pending",
+      "reranker_loaded": false,
+      "status": "ok"
+    },
+    "8516": {
+      "device": "mps",
+      "memory": {
+        "allocated_gb": 8.04
+      },
+      "model": "qwen3-4b",
+      "status": "ok",
+      "vectors_loaded": 8
+    }
+  },
+  "restoration_verified": true,
+  "schema_version": 1,
+  "shed_lease": {
+    "armed": true,
+    "cleared": true
+  },
+  "stopped_ports": [
+    8091,
+    8094,
+    8516
+  ]
+}

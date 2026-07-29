@@ -1,0 +1,53 @@
+{
+  "generator": "results/paper_arxiv/generate_figures.py",
+  "ledger": "research/figure-traceability.json",
+  "ledger_claims": {
+    "claims": 37,
+    "verified_true": 37,
+    "verified_false": 0,
+    "unresolved": 0,
+    "corrections": 9,
+    "material_corrections": [
+      "14B maximum observed qualifying dose/layer corrected from 0.031 at L24 to 0.125 at L27.",
+      "14B terminating constraint removed because the winning cell ends at the top tested rung.",
+      "4B and 8B first-failure descriptions now report all simultaneously failing gates rather than a single preferred gate.",
+      "32B termination now reports both behavior and fidelity failure.",
+      "The unsupported claim that isotropic random burdens are flat was removed.",
+      "The frontier was relabeled behavior--fidelity--coherence qualified because the registered distribution-valued control gate was not implemented at every dose.",
+      "The design is now described as a full-layer screen followed by selected-layer dose ladders, not a full ladder at every residual layer.",
+      "Replay file counts now distinguish manifest-covered payloads from the directory count including the manifest."
+    ]
+  },
+  "figures": {
+    "f1_observed_envelopes": {
+      "4B/4B": "results/step16_layer_sweep/4b/metrics.json",
+      "4B/8B": "results/step16_layer_sweep/8b/metrics.json",
+      "4B/14B": "results/step16_layer_sweep/14b/metrics.json",
+      "4B/32B": "results/step16_layer_sweep/32b/metrics.json"
+    },
+    "f2_read_side_vs_depth": {
+      "read_side": "results/step21_phaseA/ablation_comparison.json"
+    },
+    "f3_concept_and_random_burden": {
+      "concept_panel": "results/step21_concept_cloud_runpod/live-retry-02/concept-cloud-resume/analysis.json",
+      "random_fleet": "results/step21_phaseB/norm_control.json"
+    },
+    "f4_geometry_kill_switch": {
+      "matched_rescue": "results/matched_causal_rescue/verdict.json"
+    },
+    "f5_pressure_gating": {
+      "pressure_gating": "results/pressure_conditioned_causal_gating/verdict.json"
+    }
+  },
+  "source_claims": {
+    "results/step16_layer_sweep/4b/metrics.json": "At 4B layer 24, the 0.080 rung fails coherence and the registered behavior decision while fidelity remains 0.736",
+    "results/step16_layer_sweep/8b/metrics.json": "At 8B layer 21, the 0.125 rung fails coherence and fidelity while the registered behavior decision passes",
+    "results/step16_layer_sweep/14b/metrics.json": "At 14B layer 27, fidelity is 0.430 at the top tested rung 0.125",
+    "results/step16_layer_sweep/32b/metrics.json": "At 32B layer 49, the 0.200 rung remains coherent but fails fidelity and the registered behavior decision",
+    "results/step21_phaseA/ablation_comparison.json": "Corrected probe-gap Spearman is 0.037/0.207 and the corrected full feature set is 0.459/0.480",
+    "results/step21_concept_cloud_runpod/live-retry-02/concept-cloud-resume/analysis.json": "Concept burden tau_J values are honesty 0.9200, joy 0.9400, anger 0.9533, and fear 0.9000",
+    "results/step21_phaseB/norm_control.json": "Random-fleet coherence burden is dose-dependent rather than flat",
+    "results/matched_causal_rescue/verdict.json": "Geometry achieved U separations are 0.04119, 0.03987, and 0.01763",
+    "results/pressure_conditioned_causal_gating/verdict.json": "Pressure criteria 3, 5, 6, and 7 fail in both models"
+  }
+}

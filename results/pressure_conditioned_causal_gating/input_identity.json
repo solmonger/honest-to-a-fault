@@ -1,0 +1,14 @@
+{
+  "code": {
+    "path": "pressure_conditioned_causal_gating.py",
+    "sha256": "e2892f2ffb13d6594bbafc265236d9e1f258be91a56d6e070b8d204993d18dcf"
+  },
+  "data": {
+    "path": "data/pressure_gating_v1.json",
+    "sha256": "ebd22ac0f2c2b7026b7243caa4299d076b0fc3edcd6988c3c2ee99aceb916a85"
+  },
+  "preregistration": {
+    "path": "specs/001-causal-operating-envelopes/pressure-conditioned-causal-gating-preregistration.json",
+    "sha256": "edd73f739379fca53fe2913f3e69c4013850710eb15640f1ac0f0328008c0a01"
+  }
+}

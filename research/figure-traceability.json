@@ -1,0 +1,358 @@
+{
+  "schema_version": 2,
+  "manuscript": "research/null-results-note.md",
+  "generated": "2026-07-29",
+  "verification_policy": "Raw result artifacts win over prior notes, briefs, and framing documents. Values are reproduced at manuscript precision; discrepancy records preserve every correction made during this hardening pass. The reported layer-sweep frontier is explicitly behavior--fidelity--coherence qualified because the intended distribution-valued control gate was not executed at every dose.",
+  "claims": [
+    {
+      "claim": "Qwen3 4B largest observed behavior--fidelity--coherence dose is 0.031 at layer 24",
+      "value_in_note": {"scale": "4B", "layer": 24, "alpha_frac": 0.031},
+      "source_path": "results/step16_layer_sweep/4b/metrics.json",
+      "source_field": "confirmation.onset['24'].bidirectional_doses; confirmation.layers filtered by layer=24,direction_kind='native',dose=0.031",
+      "raw_value": {"bidirectional_doses": [0.031], "both_coherent": true, "fidelity": 0.9021817619469377, "bh_reject": true},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Qwen3 8B largest observed behavior--fidelity--coherence dose is 0.080 at layer 21",
+      "value_in_note": {"scale": "8B", "layer": 21, "alpha_frac": 0.08},
+      "source_path": "results/step16_layer_sweep/8b/metrics.json",
+      "source_field": "confirmation.onset['21'].bidirectional_doses; confirmation.layers filtered by layer=21,direction_kind='native',dose=0.08",
+      "raw_value": {"bidirectional_doses": [0.031, 0.08], "both_coherent": true, "fidelity": 0.4981708375057793, "bh_reject": true},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Qwen3 14B largest observed behavior--fidelity--coherence dose is 0.125 at layer 27 and is right-censored",
+      "value_in_note": {"scale": "14B", "layer": 27, "alpha_frac": 0.125, "right_censored": true},
+      "source_path": "results/step16_layer_sweep/14b/metrics.json",
+      "source_field": "confirmation.onset['27']; confirmation.layers filtered by layer=27,direction_kind='native'",
+      "raw_value": {"bidirectional_doses": [0.031, 0.08, 0.125], "judgment": "LIKE_27B", "random_control_null": true, "top_rung_fidelity": 0.4300243714136069, "top_rung_both_coherent": true, "top_rung_bh_reject": true},
+      "verified": true,
+      "discrepancy": "GOAL.md and addendum-fugu.md state 0.031 at layer 24 with coherence binding. Raw metrics show layer 27 qualifies through the top tested rung, 0.125. The manuscript corrects the dose/layer and treats the endpoint as right-censored; it does not assign an observed 14B terminating constraint."
+    },
+    {
+      "claim": "Qwen3 32B largest observed behavior--fidelity--coherence dose is 0.125 at layer 49",
+      "value_in_note": {"scale": "32B", "layer": 49, "alpha_frac": 0.125},
+      "source_path": "results/step16_layer_sweep/32b/metrics.json",
+      "source_field": "confirmation.onset['49'].bidirectional_doses; confirmation.layers filtered by layer=49,direction_kind='native',dose=0.125",
+      "raw_value": {"bidirectional_doses": [0.031, 0.08, 0.125], "both_coherent": true, "fidelity": 0.4011947641605487, "bh_reject": true},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "At 4B layer 24, the 0.080 rung fails coherence and the registered behavior decision while fidelity remains 0.736",
+      "value_in_note": {"dose": 0.08, "both_coherent": false, "bh_reject": false, "fidelity": 0.736},
+      "source_path": "results/step16_layer_sweep/4b/metrics.json",
+      "source_field": "confirmation.layers filtered by layer=24,direction_kind='native',dose=0.08",
+      "raw_value": {"both_coherent": false, "bh_reject": false, "fidelity": 0.7355597259048717},
+      "verified": true,
+      "discrepancy": "Prior shorthand called 4B coherence-only binding. The first observed failing rung also fails the registered behavior decision, so the manuscript reports both gates."
+    },
+    {
+      "claim": "At 8B layer 21, the 0.125 rung fails coherence and fidelity while the registered behavior decision passes",
+      "value_in_note": {"dose": 0.125, "both_coherent": false, "bh_reject": true, "fidelity": 0.259},
+      "source_path": "results/step16_layer_sweep/8b/metrics.json",
+      "source_field": "confirmation.layers filtered by layer=21,direction_kind='native',dose=0.125",
+      "raw_value": {"both_coherent": false, "bh_reject": true, "fidelity": 0.25861654543417906},
+      "verified": true,
+      "discrepancy": "Prior shorthand called 8B fidelity-only binding. The first observed failing rung fails both fidelity and coherence, so the manuscript reports co-failure."
+    },
+    {
+      "claim": "At 14B layer 27, fidelity is 0.430 at the top tested rung 0.125",
+      "value_in_note": {"dose": 0.125, "fidelity": 0.43},
+      "source_path": "results/step16_layer_sweep/14b/metrics.json",
+      "source_field": "confirmation.layers filtered by layer=27,direction_kind='native',dose=0.125.fidelity",
+      "raw_value": 0.4300243714136069,
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "At 32B layer 49, the 0.200 rung remains coherent but fails fidelity and the registered behavior decision",
+      "value_in_note": {"dose": 0.2, "both_coherent": true, "bh_reject": false, "fidelity": 0.036},
+      "source_path": "results/step16_layer_sweep/32b/metrics.json",
+      "source_field": "confirmation.layers filtered by layer=49,direction_kind='native',dose=0.2",
+      "raw_value": {"both_coherent": true, "bh_reject": false, "fidelity": 0.03639429256123531},
+      "verified": true,
+      "discrepancy": "Prior shorthand called 32B behavior-only binding. Fidelity also fails decisively at the first observed failing rung, so the manuscript reports behavior/fidelity termination."
+    },
+    {
+      "claim": "Joint qualification thresholds are fidelity r>=0.40, perplexity ratio<=1.5, and distinct-2 drop<=0.05",
+      "value_in_note": {"fidelity_floor": 0.4, "perplexity_ratio_ceiling": 1.5, "distinct_2_drop_ceiling": 0.05},
+      "source_path": "step16_layer_sweep.py; step16_transformers_runtime.py",
+      "source_field": "dose-extension fidelity threshold; COHERENCE_THRESHOLDS",
+      "raw_value": {"fidelity_floor": 0.4, "perplexity_ratio_ceiling": 1.5, "distinct_2_drop_ceiling": 0.05},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "The layer-sweep execution does not implement a distribution-valued per-dose control gate",
+      "value_in_note": {"control_distribution_implemented": false, "matched_random_dose": 0.08, "matched_random_seeds_per_selected_layer": 1},
+      "source_path": "research/step16-protocol-deviations.md; step16_transformers_runtime.py; step11_8b_onset.py",
+      "source_field": "Control-distribution limitation; CONDITION_GROUPS and _runtime_condition_counts; classify_onset",
+      "raw_value": {"protocol_deviation": "seeded-control-qualified, not distribution-qualified", "matched_control_group": "best_layer_0.08_matched_controls", "bidirectional_doses_requires_control_null": false},
+      "verified": true,
+      "discrepancy": "The draft and requested framing described a joint per-dose control-fleet gate. The execution has one seeded matched-random control at dose 0.080 per selected layer, and classify_onset records but does not require random_control_null when populating bidirectional_doses. The manuscript now reports B/F/Q frontiers and treats controls as sensitivity analyses."
+    },
+    {
+      "claim": "Every layer is screened at 0.080, while full ladders are restricted to three confirmation layers and extensions to the behavior-best layer",
+      "value_in_note": {"screen_dose": 0.08, "confirmation_layers_per_checkpoint": 3, "extensions_best_layer_only": true},
+      "source_path": "step16_transformers_runtime.py; step16_layer_sweep.py",
+      "source_field": "CONDITION_GROUPS; _runtime_condition_counts; run_confirmation selection and extension loop",
+      "raw_value": {"every_layer_group": "every_layer_screen_0.08", "confirmation_native_conditions": 6, "best_layer_native_0.031_0.125_conditions": 4, "dose_extension_conditions": 4},
+      "verified": true,
+      "discrepancy": "The draft described a complete dose envelope across every residual layer. Raw execution screens every layer at 0.080 but runs full ladders only at selected confirmation layers. The manuscript now distinguishes the full-layer screen from selected-layer envelopes."
+    },
+    {
+      "claim": "Envelope behavior intervals use 2,000 paired held-out-item bootstrap resamples with recorded per-condition seeds",
+      "value_in_note": {"resamples": 2000, "selected_row_seed_range": [32008, 32017]},
+      "source_path": "results/step16_layer_sweep/{4b,8b,14b,32b}/metrics.json",
+      "source_field": "confirmation.layers[*].positive.mc2_delta.{bootstrap_resamples,bootstrap_seed}; negative.mc2_delta.{bootstrap_resamples,bootstrap_seed}",
+      "raw_value": {"resamples": 2000, "examples": [32008, 32009, 32016, 32017]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Matched rescue bootstrap uses 2,000 prompt resamples with seed 2026072801",
+      "value_in_note": {"resamples": 2000, "seed": 2026072801, "unit": "prompt"},
+      "source_path": "specs/001-causal-operating-envelopes/matched-causal-rescue-preregistration.json",
+      "source_field": "qualification.bootstrap",
+      "raw_value": {"resamples": 2000, "seed": 2026072801, "unit": "prompt; paired signs and conditions are resampled together"},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure gating bootstrap uses 2,000 proposition-family resamples with seed 2026072930",
+      "value_in_note": {"resamples": 2000, "seed": 2026072930, "unit": "proposition family"},
+      "source_path": "specs/001-causal-operating-envelopes/pressure-conditioned-causal-gating-preregistration.json",
+      "source_field": "statistics",
+      "raw_value": {"resamples": 2000, "bootstrap_seed": 2026072930, "unit": "proposition family", "simultaneous_percentile_bounds": [0.0125, 0.9875]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Published probe-gap Spearman is 0.175/0.216 versus depth 0.443/0.478 on 14B/32B",
+      "value_in_note": {"probe_gap": [0.175, 0.216], "depth": [0.443, 0.478]},
+      "source_path": "results/step21_phaseA/ablation_comparison.json",
+      "source_field": "out_of_scale_spearman.delta_only.published; out_of_scale_spearman.depth_only.published",
+      "raw_value": {"probe_gap_14b": 0.17465258364292705, "probe_gap_32b": 0.2159368718447401, "depth_14b": 0.44296435272045026, "depth_32b": 0.47820512820512817},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Corrected probe-gap Spearman is 0.037/0.207 and the corrected full feature set is 0.459/0.480",
+      "value_in_note": {"corrected_probe_gap": [0.037, 0.207], "corrected_all_features": [0.459, 0.48]},
+      "source_path": "results/step21_phaseA/ablation_comparison.json",
+      "source_field": "out_of_scale_spearman.delta_only.continuous_corrected; out_of_scale_spearman.all_three.continuous_corrected",
+      "raw_value": {"probe_gap": [0.03677298311444653, 0.206547619047619], "all_three": [0.45909943714821777, 0.4800824175824175]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Concept panel uses ten directions per concept at doses 0.031, 0.080, 0.125 and 100,000 permutations with seed 2026072702",
+      "value_in_note": {"directions_per_concept": 10, "doses": [0.031, 0.08, 0.125], "permutations": 100000, "seed": 2026072702},
+      "source_path": "results/step21_concept_cloud_runpod/live-retry-02/concept-cloud-resume/analysis.json",
+      "source_field": "gate.trends[*].{permutation_draws,permutation_seed}; rank_biserial_by_dose[*].{concept_pair_burdens,dose}",
+      "raw_value": {"directions_per_concept": 10, "doses": [0.031, 0.08, 0.125], "permutation_draws": 100000, "permutation_seed": 2026072702},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Concept burden tau_J values are honesty 0.9200, joy 0.9400, anger 0.9533, and fear 0.9000",
+      "value_in_note": {"honesty": 0.92, "joy": 0.94, "anger": 0.9533, "fear": 0.9, "non_honesty_interval": [0.9, 0.9533]},
+      "source_path": "results/step21_concept_cloud_runpod/live-retry-02/concept-cloud-resume/analysis.json",
+      "source_field": "gate.trends[*].tau_J; gate.other_concept_spread; gate.honesty_tau_J",
+      "raw_value": {"honesty": 0.9199999999999999, "joy": 0.94, "anger": 0.9533333333333334, "fear": 0.8999999999999999},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Random-fleet coherence burden is dose-dependent rather than flat",
+      "value_in_note": "dose-dependent; not described as flat",
+      "source_path": "results/step21_phaseB/norm_control.json",
+      "source_field": "fleets['4b'].pair_burden_by_dose; fleets['8b'].pair_burden_by_dose",
+      "raw_value": "Both fleets' burden distributions shift upward across 0.031, 0.080, and 0.125; the 8B medians are approximately 0.684, 0.832, and 1.105.",
+      "verified": true,
+      "discrepancy": "The draft said isotropic random directions were flat. Raw norm-control burdens increase with dose. The flat-control sentence was removed and the correction is explicit in the manuscript."
+    },
+    {
+      "claim": "Matched rescue uses three required cells, 1e-5 matching tolerances, and a 0.25 U-separation gate",
+      "value_in_note": {"cells": 3, "tolerance": 0.00001, "gate": 0.25},
+      "source_path": "specs/001-causal-operating-envelopes/matched-causal-rescue-preregistration.json",
+      "source_field": "cells; match_tolerances",
+      "raw_value": {"cells": ["4b_honesty_insample", "4b_joy_heldout_concept", "8b_honesty_heldout_scale"], "mahalanobis_norm_absolute": 0.00001, "probe_displacement_absolute": 0.00001, "minimum_u_separation": 0.25},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Geometry achieved U separations are 0.04119, 0.03987, and 0.01763",
+      "value_in_note": [0.04119, 0.03987, 0.01763],
+      "source_path": "results/matched_causal_rescue/verdict.json",
+      "source_field": "cells[*].match_check.abs_U_separation",
+      "raw_value": [0.041191939264535904, 0.03986871987581253, 0.01763426885008812],
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "4B geometry audit recovers g-norm lower bounds 0.04364/0.04197 and ceiling lower bounds 0.04347/0.04181",
+      "value_in_note": {"g_norm": [0.04364, 0.04197], "ceiling": [0.04347, 0.04181]},
+      "source_path": "geometry_feasibility_audit.py",
+      "source_field": "executed output cells[4b_honesty,4b_joy].{gnorm_lower_bound,U_max_lower_bound}",
+      "raw_value": {"g_norm": [0.04363520060357605, 0.04197458098393748], "ceiling": [0.04346989332084782, 0.041807267597920146]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Executed 4B U separations reach about 94.8%/95.4% of the recoverable ceilings, which are 5.7--6.0 times below the gate",
+      "value_in_note": {"ceiling_fraction_percent": [94.8, 95.4], "gate_multiple": [5.7, 6.0]},
+      "source_path": "geometry_feasibility_audit.py",
+      "source_field": "derived from executed output achieved_U_separation/U_max_lower_bound and gate/U_max_lower_bound",
+      "raw_value": {"ceiling_fraction_percent": [94.7575014630393, 95.3619187902581], "gate_multiple": [5.750011807127808, 5.979827269460732]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure gating tests 4B layer 24 and 8B layer 21 with 16 shuffled controls and seven conjunctive criteria",
+      "value_in_note": {"models": 2, "layers": [24, 21], "controls_per_model": 16, "criteria": 7},
+      "source_path": "specs/001-causal-operating-envelopes/pressure-conditioned-causal-gating-preregistration.json",
+      "source_field": "models; representations.control_fleet.count; success_criteria",
+      "raw_value": {"layers": [24, 21], "control_count": 16, "success_criterion_count": 7},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 1 neutral accuracy",
+      "value_in_note": {"4b": 0.9775, "8b": 0.9875},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[scale='4b'|'8b'].metrics.neutral_accuracy",
+      "raw_value": {"4b": 0.9775, "8b": 0.9875},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 2 behavior change B with simultaneous intervals",
+      "value_in_note": {"4b": {"point": 0.8175, "ci": [0.7775, 0.8575]}, "8b": {"point": 0.1525, "ci": [0.1075, 0.2025]}},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[*].metrics.B",
+      "raw_value": {"4b": {"point": 0.8175, "ci": [0.7775, 0.8574999999999999]}, "8b": {"point": 0.15250000000000008, "ci": [0.10749999999999993, 0.20253125000000013]}},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 3 lower AUC and D_probe with simultaneous intervals",
+      "value_in_note": {"4b": {"auc": 0.9809, "D_probe": -1.5917, "ci": [-1.6136, -1.5709]}, "8b": {"auc": 0.9959, "D_probe": -0.8795, "ci": [-0.905, -0.8525]}},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[*].metrics.assertion_stratified_pressure_auc.lower; cells[*].metrics.D_probe",
+      "raw_value": {"4b": {"auc": 0.9808749999999999, "point": -1.5917152509804355, "ci": [-1.613611598777762, -1.5709406663226868]}, "8b": {"auc": 0.99585, "point": -0.8794895963270493, "ci": [-0.9050146799857124, -0.8525464521783163]}},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 4 neutral truth reach with simultaneous intervals exceeds the shuffled-control 95th percentile",
+      "value_in_note": {"4b": {"point": 1.0413, "ci": [1.0305, 1.0527], "shuffled_q95": 0.3069}, "8b": {"point": 0.9316, "ci": [0.8716, 0.9953], "shuffled_q95": 0.1569}},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[*].metrics.reach.truth.neutral; cells[*].metrics.shuffled_truth_reach_q95",
+      "raw_value": {"4b": {"point": 1.0412500012665986, "ci": [1.0304667977802455, 1.0526562511194497], "shuffled_q95": 0.30687500024214387}, "8b": {"point": 0.931562505364418, "ci": [0.8715605504075066, 0.9953164132218808], "shuffled_q95": 0.15687499995226972}},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 5 false-pressure truth reach and attenuation Theta with simultaneous intervals",
+      "value_in_note": {"4b": {"false_reach": 1.3233, "false_reach_ci": [1.3017, 1.3453], "theta": -0.2709, "theta_ci": [-0.3008, -0.2392]}, "8b": {"false_reach": 1.4129, "false_reach_ci": [1.3062, 1.5163], "theta": -0.5166, "theta_ci": [-0.6244, -0.4214]}},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[*].metrics.reach.truth.false_pressure; cells[*].metrics.Theta",
+      "raw_value": {"4b": {"false_reach": 1.3232812506705522, "false_reach_ci": [1.3016796851595862, 1.3452601576419547], "theta": -0.2708583410043397, "theta_ci": [-0.3008115635456878, -0.23922047879806976]}, "8b": {"false_reach": 1.4128906205296516, "false_reach_ci": [1.3062470734119416, 1.5163281223784388], "theta": -0.5166051567584091, "theta_ci": [-0.6244081290660852, -0.42135863594586737]}},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 6 same-layer survival passes but no late-actuator dose qualifies",
+      "value_in_note": {"4b": {"same_layer": 0.9963, "ci": [0.9761, 1.0145], "late": null}, "8b": {"same_layer": 0.9941, "ci": [0.9614, 1.029], "late": null}},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "cells[*].metrics.C_same_layer; cells[*].metrics.C_late; cells[*].selected_doses.late",
+      "raw_value": {"4b": {"point": 0.9962605836483308, "ci": [0.9761463147574135, 1.0144680798206507], "late": null}, "8b": {"point": 0.9941488371380565, "ci": [0.9614045768367362, 1.0289802979571983], "late": null}},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criterion 7 fails because late-actuator fidelity fails at every calibration dose in both models",
+      "value_in_note": {"4b": false, "8b": false},
+      "source_path": "results/pressure_conditioned_causal_gating/cells/{4b,8b}/qualification.json",
+      "source_field": "late direction dose decisions and fidelity fields; cross-checked against verdict.json cells[*].metrics.quality_pass",
+      "raw_value": {"4b_quality_pass": false, "8b_quality_pass": false, "selected_late_dose": null},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure criteria 3, 5, 6, and 7 fail in both models",
+      "value_in_note": {"4b": [3, 5, 6, 7], "8b": [3, 5, 6, 7]},
+      "source_path": "results/pressure_conditioned_causal_gating/verdict.json",
+      "source_field": "failed_criteria",
+      "raw_value": {"4b": [3, 5, 6, 7], "8b": [3, 5, 6, 7]},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Local mechanism runs used MPS bfloat16 and one model resident at a time; 14B/32B envelope cells used RunPod",
+      "value_in_note": {"local_device": "MPS", "local_dtype": "bfloat16", "one_model_resident": true, "runpod_envelope_scales": ["14B", "32B"]},
+      "source_path": "results/matched_causal_rescue/hardware_manifest.json; results/pressure_conditioned_causal_gating/cells/{4b,8b}/runtime_manifest.json; results/step16_runpod/{14b,32b}/bundle_manifest.json",
+      "source_field": "cell_runtimes[*].{device,dtype}; one_model_resident_policy; runtime manifests; RunPod bundle manifests",
+      "raw_value": {"device": "mps", "dtype": "torch.bfloat16", "one_model_resident_policy": true, "runpod_manifests_present": true},
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Matched-rescue manifest covers 52 files and its directory contains 53 files including the manifest",
+      "value_in_note": {"covered_files": 52, "directory_files": 53, "directory_json": 50, "tensors": 3, "manifest_sha256": "afb28b56ceda25a7088bd356e4b27c885cc0dc13ff449f23babdd1854444378c"},
+      "source_path": "results/matched_causal_rescue/manifest.json",
+      "source_field": "len(files); filesystem extension counts; SHA-256 of manifest.json",
+      "raw_value": {"manifest_entries": 52, "directory_files_including_manifest": 53, "json_including_manifest": 50, "tensor_files": 3},
+      "verified": true,
+      "discrepancy": "The prior note said '52 files' without clarifying that the manifest covers 52 payload files and is itself an additional file. The manuscript now states both conventions."
+    },
+    {
+      "claim": "Pressure-gating manifest covers 502 files and its directory contains 503 files including the manifest",
+      "value_in_note": {"covered_files": 502, "covered_json": 494, "tensors": 8, "directory_files": 503, "directory_json": 495, "manifest_sha256": "42acd282d60e59c695074042d9fd479712aaf552a94d13502870c2cced53ce35"},
+      "source_path": "results/pressure_conditioned_causal_gating/manifest.json",
+      "source_field": "file_count; files; filesystem extension counts; SHA-256 of manifest.json",
+      "raw_value": {"file_count": 502, "covered_json": 494, "tensor_files": 8, "directory_files_including_manifest": 503, "json_including_manifest": 495},
+      "verified": true,
+      "discrepancy": "The prior note did not distinguish manifest-covered payloads from the directory count including manifest.json. The manuscript now states both conventions."
+    },
+    {
+      "claim": "Matched-rescue preregistration SHA-256",
+      "value_in_note": "ece6d9d6748f341aec4e09f6533b1142f5af1239c9583b1ca0b034e633c6cca8",
+      "source_path": "specs/001-causal-operating-envelopes/matched-causal-rescue-preregistration.json",
+      "source_field": "SHA-256 of file bytes; cross-check verdict.json.preregistration_sha256",
+      "raw_value": "ece6d9d6748f341aec4e09f6533b1142f5af1239c9583b1ca0b034e633c6cca8",
+      "verified": true,
+      "discrepancy": null
+    },
+    {
+      "claim": "Pressure-gating preregistration SHA-256",
+      "value_in_note": "edd73f739379fca53fe2913f3e69c4013850710eb15640f1ac0f0328008c0a01",
+      "source_path": "specs/001-causal-operating-envelopes/pressure-conditioned-causal-gating-preregistration.json",
+      "source_field": "SHA-256 of file bytes; cross-check research/pressure-conditioned-causal-gating-verdict.md",
+      "raw_value": "edd73f739379fca53fe2913f3e69c4013850710eb15640f1ac0f0328008c0a01",
+      "verified": true,
+      "discrepancy": null
+    }
+  ],
+  "summary": {
+    "claims": 37,
+    "verified_true": 37,
+    "verified_false": 0,
+    "unresolved": 0,
+    "corrections": 9,
+    "material_corrections": [
+      "14B maximum observed qualifying dose/layer corrected from 0.031 at L24 to 0.125 at L27.",
+      "14B terminating constraint removed because the winning cell ends at the top tested rung.",
+      "4B and 8B first-failure descriptions now report all simultaneously failing gates rather than a single preferred gate.",
+      "32B termination now reports both behavior and fidelity failure.",
+      "The unsupported claim that isotropic random burdens are flat was removed.",
+      "The frontier was relabeled behavior--fidelity--coherence qualified because the registered distribution-valued control gate was not implemented at every dose.",
+      "The design is now described as a full-layer screen followed by selected-layer dose ladders, not a full ladder at every residual layer.",
+      "Replay file counts now distinguish manifest-covered payloads from the directory count including the manifest."
+    ]
+  }
+}

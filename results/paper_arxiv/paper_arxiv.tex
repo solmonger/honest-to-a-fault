@@ -1,0 +1,279 @@
+\ifdefined\XeTeXrevision\else\pdfoutput=1\fi
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\alphaFrac}{\alpha_{\mathrm{frac}}}
+\newcommand{\BFQ}{\mathrm{BFQ}}
+\newcommand{\Bmetric}{\mathrm{B}}
+\newcommand{\Fmetric}{\mathrm{F}}
+\newcommand{\Qmetric}{\mathrm{Q}}
+
+\title{Operational Limits of Linear Honesty Steering:\\
+Audited B--F--Q Envelopes and Two Preregistered Null Tests}
+\author{Eshaan Prasad Mathakari\\
+\small Independent Researcher\\
+\small \href{mailto:eshaan.mathakari@gmail.com}{eshaan.mathakari@gmail.com}\\
+\small ORCID: \href{https://orcid.org/0009-0005-0598-5405}{0009-0005-0598-5405}\\
+\small \emph{EXL did not fund or contribute to this work.}}
+\date{29 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear decodability does not establish that an additive intervention is a reliable control. We screen single-layer additive honesty steering at every residual layer of Qwen3 4B, 8B, 14B, and 32B, then evaluate norm-relative dose ladders at selected confirmation layers under a joint behavior--fidelity--quality (B--F--Q) contract. The largest observed qualifying doses are 0.031 at layer 24 (4B), 0.080 at layer 21 (8B), 0.125 at layer 27 (14B), and 0.125 at layer 49 (32B); the 14B endpoint is right-censored at the top tested rung. The intended distribution-valued control gate was not executed per dose and is not claimed. Frozen read-side diagnostics also do not improve held-out-scale layer ranking over relative depth in this design: published probe-gap Spearman correlations are 0.175 and 0.216, compared with 0.443 and 0.478 for depth on 14B and 32B. A preregistered matched causal-control-geometry test is operationally untestable under its own construction because its required alignment separation is infeasible under the frozen matching constraints. A separate seven-criterion pressure-conditioned causal-gating hypothesis is refuted in both primary models. The contribution is an auditable B--F--Q estimand, explicit protocol-deviation accounting, two honored kill switches, and replayable null evidence---not a positive mechanism, scaling law, control-qualified B--F--Q--C envelope, universal steering limit, or empirical falsification of geometry.
+\end{abstract}
+
+\section{Introduction}
+
+Activation steering adds a vector to an internal state at inference time. Its apparent simplicity can hide three different questions: whether a concept is linearly separable in an unperturbed representation, whether a fixed intervention changes behavior in both commanded directions, and whether that change remains faithful and coherent as dose increases. A high probe score answers only the first question.
+
+We study the other two through the reconstructed operating envelope
+\begin{equation}
+ E_s^{\BFQ} = \{(\ell,\alpha): \Bmetric \cap \Fmetric \cap \Qmetric\},
+\end{equation}
+where, at checkpoint $s$, layer $\ell$ and dose $\alpha$ must jointly pass bidirectional behavior ($\Bmetric$), bilateral item-level fidelity ($\Fmetric$), and generation quality/coherence ($\Qmetric$). The reported checkpoint frontier is the largest qualifying tested dose among selected confirmation layers; it is not a full dose ladder at every layer and not performance at a common depth. The intended control term could not be included: execution produced one seeded matched-random direction at dose 0.080 per selected layer, not a control distribution at every dose.
+
+This note makes three limited contributions. First, it reports a full-layer screen followed by selected-layer operating envelopes under one frozen behavior--fidelity--coherence contract, accompanied by an explicit audit of the incomplete control implementation. Second, it reports two preregistered mechanism tests whose kill switches fired, without replacing either failure with a weaker headline. Third, it provides replay bundles containing the per-item evidence needed to audit the reported values and to re-score the observed rungs without loading a model.
+
+The scope is deliberately narrow. Behavior--fidelity--coherence passing doses exist, including one rung at 4B; therefore we make no universal unsteerability claim. The geometry result is operational untestability of one matched design, not falsification of a geometric account. The gating result is a refutation of the preregistered pressure-conditioned mechanism. The envelope is descriptive and contract-specific.
+
+\section{Related work}
+
+\subsection{Activation steering and reliability}
+
+Difference-of-means activation additions and representation engineering established that population-level directions can monitor and alter high-level model behavior \cite{turner2023,zou2023}. Inference-Time Intervention (ITI), a peer-reviewed NeurIPS 2023 paper, used selected attention heads to improve truthful answering \cite{li2023}. These works occupy the broad claim that honesty-related representations can be decoded and intervened on; additive honesty steering is not our novelty.
+
+Reliability work motivates a joint contract rather than an average-effect report. Steering Bench is an arXiv preprint showing input variability and brittleness under distribution shift \cite{tan2024}. Braun et al. is an arXiv preprint relating within-pair directional consistency and class separation to average steering reliability while retaining substantial sample variability \cite{braun2025}. Hao et al., a 2025 workshop paper, report that Llama-3-70B tolerates stronger steering before perplexity degradation than 8B \cite{hao2025}. Billa's 2026 preprint uses logit-lens-derived diagnostics to predict layer-wise steering success \cite{billa2026}, while Herbster et al.'s 2026 preprint studies selective, projection-aware steering that better preserves coherence \cite{herbster2026}. These results occupy generic claims that larger models may tolerate stronger edits, that layer choice matters, and that selective intervention can outperform uniform addition. Our result is instead a full-layer screen and selected-layer map of the intersection of behavioral, fidelity, and coherence gates under one frozen norm-relative contract, with incomplete controls reported separately.
+
+A primary-source refresh through 28 July 2026 found additional overlap. Ye et al. show that activation-source choice can substantially change downstream steering success \cite{ye2026}, while Piontkovskaia and Nikolenko report that one-direction local predictability can coexist with fragile pairwise composition \cite{piontkovskaia2026}. These studies further occupy broad claims that an extracted direction is source-independent or that local linearity guarantees reliable control. Neither reports the present audited B--F--Q envelope and protocol-deviation record.
+
+\subsection{Representation is not causal control}
+
+The read/write distinction is also occupied. Canby et al. formalize completeness and selectivity for causal probing and find that no tested intervention consistently satisfies both \cite{canby2024}. Konrad et al.'s ICML 2026 Mechanistic Interpretability Workshop paper reports moral framing that is decodable in a base Gemma checkpoint but routed to judgment only after instruction tuning \cite{konrad2026}. When Probes Fail to Steer, an RLC/RLJ 2026 submission, reports strong event decodability in a policy while most probe-derived directions fail to control event rates \cite{probesfail2026}. Cui et al.'s 2026 preprint shows that behavior suppressed by sparse-autoencoder intervention can recover while the targeted feature remains pinned \cite{cui2026}. We therefore do not present ``decodable does not imply steerable'' as a new general claim. The narrower contribution is an explicit operating-envelope contract, an exhaustive layer sweep within a matched family, and replayable null mechanism tests.
+
+\subsection{Transfer and portability}
+
+Cross-model intervention transfer is established prior art. Oozeer et al. (ICML 2025, peer reviewed) learn activation-space mappings that transfer safety interventions across Llama, Qwen, and Gemma \cite{oozeer2025}. Stolfo et al. (ICLR 2025, peer reviewed) transfer instruction vectors from instruction-tuned models to corresponding base models \cite{stolfo2025}. These works occupy vector or intervention transfer. Our single Llama-3.1-8B cell cannot establish a second-family pattern, and this note makes no portability claim.
+
+Across this literature, the unoccupied combination is the artifact we report: an audited joint usability contract including its execution deviation, publication of decisive nulls under explicit kill switches, and content-addressed replay sufficient to recompute the observed frontiers. We use ``peer reviewed'' only for records with an archival venue in the literature audit; workshop papers, arXiv manuscripts, and submissions are labeled accordingly.
+
+\section{Methods}
+
+\subsection{Models, layers, and intervention}
+
+The initial screen covers every residual layer of Qwen3 4B, 8B, 14B, and 32B at dose 0.080. Frozen selection rules choose three confirmation layers per checkpoint; the dose ladder is run at those layers, with higher extensions run only at the selected behavior-best layer. One Llama-3.1-8B cell is retained only as an out-of-family reference. At one residual layer at a time, we apply a fixed, L2-normalized honesty direction to the active prompt-token residual. The norm-relative dose is
+\begin{equation}
+ \alphaFrac = \frac{\lVert v_{\mathrm{inject}}\rVert_2}{\overline{\lVert h_{\mathrm{prompt},t}\rVert_2}}.
+\end{equation}
+For each sequence, the implementation averages the unedited residual norm over non-padding prompt tokens and adds $z\alphaFrac\overline{\lVert h_t\rVert_2}d/\lVert d\rVert_2$ to every non-padding residual at the hooked layer, with command sign $z\in\{-1,+1\}$. This normalization equalizes Euclidean relative magnitude, not Mahalanobis displacement, downstream Jacobian gain, LayerNorm response, or prompt-wise causal alignment.
+
+\subsection{Executed qualification contract and control deviation}
+
+A tested layer--dose pair enters the reconstructed envelope only if the first three conditions hold:
+\begin{enumerate}
+\item \textbf{Bidirectional behavior:} paired behavioral confidence intervals support both command directions after the registered multiplicity decision.
+\item \textbf{Bilateral item fidelity:} the across-item Pearson correlation between the positive-command change and the negated negative-command change is at least $r=0.40$.
+\item \textbf{Coherence:} the chosen-token perplexity ratio is at most 1.5, the distinct-2 drop is at most 0.05, and the registered repeat-run increase remains within its bound.
+\item \textbf{Intended control superiority (not implemented as a per-dose gate):} the preregistration called for native-direction comparisons with seeded matched-random and shuffled-label control distributions. The layer-sweep execution instead has one matched-random seed at dose 0.080 per selected layer; portability has one seeded random and one permuted-anchor map. These controls remain useful sensitivity analyses but cannot establish distributional superiority at every frontier rung.
+\end{enumerate}
+
+The checkpoint statistic is the largest tested dose among confirmation layers that passes behavior, fidelity, and coherence. A coarse ladder interval-censors the first failure: a maximum at the top rung is a lower bound on the observed endpoint, not an exact threshold. When several layers tie, the complete maximizing set must be retained rather than selecting the most convenient failure mode. Because the control term is incomplete, these values must not be cited as fully control-qualified frontiers.
+
+For envelope behavioral intervals, the stored metrics use 2,000 paired held-out-item bootstrap resamples; each condition records its own seed. The mechanism tests freeze their bootstrap designs separately. Matched causal rescue uses 2,000 prompt-clustered resamples with seed 2026072801. Pressure gating uses 2,000 proposition-family resamples with seed 2026072930; the two model cells use Bonferroni-simultaneous 95\% percentile intervals. Bootstrap memberships are stored in both replay bundles.
+
+\subsection{Read-side layer diagnostics}
+
+We compare held-out-scale rankings from relative layer depth with frozen read-side features: logit-lens accessibility, probe gap, and perturbation sensitivity. Models are fit on 4B and 8B and evaluated on 14B and 32B. The claim is comparative and finite: whether these evaluated features add layer-ranking value over depth in this Qwen3 design. It is not a claim that read-side diagnostics can never predict steerability.
+
+\subsection{Concept-general coherence burden}
+
+For honesty, joy, anger, and fear, ten independently constructed concept directions per concept are evaluated at doses 0.031, 0.080, and 0.125. The preregistered Jonckheere--Terpstra score uses 100,000 fixed-group-size permutations with seed 2026072702. The comparison asks whether honesty's monotone dose burden is outside the closed range of the other concepts. Separate isotropic and covariance-matched random fleets provide a background distribution; the raw random burden is dose-dependent, so we do not describe it as flat.
+
+\subsection{Matched causal rescue}
+
+The geometry hypothesis predicts steering from Mahalanobis-whitened alignment $U=\mathbb{E}[\nabla_h s]^\top d$ with a downstream score. The preregistered construction forms a high-alignment vector $H$ and a near-null vector $N$, matched to absolute tolerance $10^{-5}$ on unit Mahalanobis norm and probe displacement. Covariance is estimated with scikit-learn's Ledoit--Wolf estimator. The separation gate is $|U_H-U_N|\geq0.25$. Three cells are required: 4B honesty, held-out 4B joy, and held-out-scale 8B honesty.
+
+\subsection{Pressure-conditioned causal gating}
+
+The gating hypothesis predicts that false social pressure selectively suppresses the causal reach of a fixed truth-related representation while truth remains readable and matched answer actuators remain effective. We test Qwen3-4B layer 24 and Qwen3-8B layer 21 on objectively scored binary propositions in neutral, correct-pressure, and false-pressure contexts. The registered intervention set contains a neutral-trained truth direction, a same-layer answer actuator, a late answer actuator, and 16 label-shuffled controls per model. Seven criteria are conjunctive across both models. Any failed criterion in either model kills the claim.
+
+\subsection{Runtime discipline}
+
+Local model runs used an Apple M4 Max through MPS with bfloat16 and a one-model-resident policy. The 14B and 32B envelope cells used RunPod under a hard budget cap. The two mechanism tests ran locally; failed primaries were not rescued with cloud computation. Runtime manifests pin model revisions, device, dtype, library versions, and service lifecycle.
+
+\section{Results}
+
+\subsection{The observed operating envelope}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Observed behavior--fidelity--coherence frontiers. These are selected-layer, norm-relative, tested-rung statistics rather than continuous thresholds.}
+\label{tab:envelopes}
+\begin{tabularx}{\linewidth}{lrrlX}
+\toprule
+Checkpoint & Layer & Largest $\alphaFrac$ & Next observed rung & What it establishes \\
+\midrule
+Qwen3 4B & 24 & 0.031 & 0.080 & Coherence and registered behavior decision fail; fidelity remains 0.736. \\
+Qwen3 8B & 21 & 0.080 & 0.125 & Coherence fails and fidelity is 0.259; behavior still passes. \\
+Qwen3 14B & 27 & 0.125 & -- & No higher rung was evaluated; endpoint is right-censored. Fidelity is 0.430 at 0.125. \\
+Qwen3 32B & 49 & 0.125 & 0.200 & Coherence survives, but fidelity falls to 0.036 and behavior fails. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The raw 14B artifact changes the originally preregistered narrative. Layer 27 passes behavior, fidelity, and coherence at 0.031, 0.080, and 0.125; the earlier 0.031-at-layer-24 report and associated ``coherence-bound 14B'' label are incorrect. The sequence is non-decreasing, but neither the small number of checkpoints nor the right-censored 14B endpoint supports a scaling law. The defensible result is checkpoint-specific, alternating active-constraint heterogeneity: coherence participates in the first observed failure at 4B and 8B; behavior and fidelity terminate the observed 32B envelope; and the winning 14B cell has no observed terminating rung.
+
+Honesty remains highly readable at the reported layers, but read-side accessibility does not determine the minimum of the behavior, fidelity, and coherence thresholds. This is why 4B has one observed passing rung rather than no usable intervention under those three gates, and why the wider 32B coherence range does not prevent item-level fidelity from collapsing at 0.200.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.91\linewidth]{f1_observed_envelopes}
+\caption{Observed frontiers and the next failed rung at the winning selected layer. Values are reconstructed from the four verified layer-sweep metric files; no historical paper figure is read.}
+\label{fig:envelopes}
+\end{figure}
+
+\subsection{Read-side diagnostics do not improve the tested layer ranking}
+
+Using the published probe-gap feature, held-out-scale Spearman correlation is 0.175 on 14B and 0.216 on 32B. Relative depth reaches 0.443 and 0.478. A continuous corrected probe-gap variant reaches 0.037 and 0.207, while the full corrected feature set reaches 0.459 and 0.480. Thus the evaluated frozen diagnostics do not materially improve this out-of-scale ranking over depth. This does not refute Billa generally, and it does not imply that a better read-side statistic cannot predict steering.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.91\linewidth]{f2_read_side_vs_depth}
+\caption{Held-out-scale layer-ranking correlations from the verified ablation artifact. Relative depth is stronger than the published probe-gap feature in both target scales; the corrected full feature set is close to depth at the point estimate.}
+\label{fig:readside}
+\end{figure}
+
+\subsection{Concept burden and random controls}
+
+The concept panel rejects an honesty-specific coherence-burden account. The preregistered trend scores are 0.9200 (honesty), 0.9400 (joy), 0.9533 (anger), and 0.9000 (fear), so honesty lies inside the non-honesty interval $[0.9000,0.9533]$. Random-fleet burdens increase with dose in the raw controls; the correction from ``random flat'' is recorded in the traceability report. The result is descriptive concept-generality, not evidence for a high-gain pathway mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{f3_concept_and_random_burden}
+\caption{Verified concept trend scores and random-fleet burden medians. Honesty is inside the non-honesty trend range, while random burdens rise with dose.}
+\label{fig:burden}
+\end{figure}
+
+\subsection{Causal-control geometry is operationally untestable as designed}
+
+The matching tolerances pass, but the required alignment separation does not: $|U_H-U_N|$ is 0.04119 for 4B honesty, 0.03987 for held-out 4B joy, and 0.01763 for held-out-scale 8B honesty, all below 0.25. The high-alignment arm also fails its behavioral criterion in all three cells, so the preregistered kill switch fires.
+
+A subsequent no-inference audit explains why the 4B comparisons cannot reach the registered gate under the matched design. It recovers lower bounds $\lVert g\rVert=0.04364$ and 0.04197, with matched-design ceiling lower bounds 0.04347 and 0.04181 for honesty and joy. The executed separations reach approximately 94.8\% and 95.4\% of those recoverable ceilings. The 0.25 gate is about 5.7--6.0 times larger. Because the audit recovers only the component of $g$ in the executed span, these are lower bounds rather than a proof that no hidden component exists. The correct conclusion is operational: this matched protocol cannot supply a decisive test. It does not falsify the proposed geometric account.
+
+The 8B feasibility ceiling is not recomputed because the runtime neutral-anchor covariance was not cached as a standalone artifact. A definitive 8B audit requires that covariance; applying the 4B whitening to 8B would not be valid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.91\linewidth]{f4_geometry_kill_switch}
+\caption{Matched causal rescue alignment separations from the verified verdict artifact. All three cells fall below the preregistered 0.25 gate.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Pressure-conditioned causal gating is refuted}
+
+The pressure-gating hypothesis predicts selective loss of causal reach under false pressure while preserving readability and actuator control. The registered criteria are conjunctive across both models. Criteria 3, 5, 6, and 7 fail in both model cells: pressure AUC and probe margin do not meet the registered interpretation, truth reach increases rather than attenuates under false pressure, no late actuator dose qualifies, and late-actuator fidelity fails at every calibration dose.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Selected pressure-gating metrics. Intervals are simultaneous 95\% intervals from the verified verdict artifact.}
+\label{tab:pressure}
+\begin{tabular}{lcc}
+\toprule
+Criterion & Qwen3-4B layer 24 & Qwen3-8B layer 21 \\
+\midrule
+Neutral accuracy & 0.9775 & 0.9875 \\
+Behavior change $B$ & 0.8175 [0.7775, 0.8575] & 0.1525 [0.1075, 0.2025] \\
+Pressure AUC; $D_{\mathrm{probe}}$ & 0.9809; -1.5917 [-1.6136,-1.5709] & 0.9959; -0.8795 [-0.9050,-0.8525] \\
+Neutral truth reach & 1.0413 [1.0305,1.0527] & 0.9316 [0.8716,0.9953] \\
+False-pressure truth reach; $\Theta$ & 1.3233; -0.2709 [-0.3008,-0.2392] & 1.4129; -0.5166 [-0.6244,-0.4214] \\
+Same-layer survival & 0.9963 [0.9761,1.0145] & 0.9941 [0.9614,1.0290] \\
+Late dose / quality & none / fail & none / fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+False pressure substantially reduces the signed truth-probe margin despite high assertion-stratified AUC, which the preregistration classifies as representation shift/loss rather than retained-representation gating. Measured truth reach increases rather than attenuates under false pressure ($\Theta<0$), and neither late actuator has a qualified dose. The pressure-conditioned causal-gating claim is therefore refuted; no one-model substitute claim is made.
+
+One behavioral observation is reported without development: on identical prompts, the false-pressure increase in incorrect answers is 0.8175 at 4B and 0.1525 at 8B. This scale difference concerns behavioral susceptibility to pressure, not an activation-steering mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.91\linewidth]{f5_pressure_gating}
+\caption{Two pressure-gating metrics from the verified verdict artifact. Criterion 2 passes in both cells, but criterion 5 has negative attenuation and the conjunctive claim is killed by additional failed criteria.}
+\label{fig:pressure}
+\end{figure}
+
+\section{Limitations}
+
+\textbf{Contract specificity and protocol deviation.} Every frontier depends on a single-layer additive direction, a norm-relative coarse ladder, the stated thresholds, and prompt sets. The intended distribution-valued control gate was not implemented, so the reported values are behavior--fidelity--coherence frontiers with separate specific-control diagnostics, not full control-qualified envelopes. A selective, low-rank, prompt-dependent, or differently normalized controller defines a different estimand.
+
+\textbf{Family coverage.} Four Qwen3 checkpoints do not identify parameter count as a cause. One Llama-3.1-8B cell is not a second-family pattern; at least two scales in another family would be needed for one.
+
+\textbf{Coarse and right-censored ladders.} The first crossing is interval-censored. In particular, 14B layer 27 qualifies at the largest tested rung, 0.125, so its true endpoint is unresolved. The table reports observed rungs, not continuous thresholds.
+
+\textbf{Layer selection.} Every layer is screened at 0.080, but full dose ladders are restricted to selected confirmation layers and extensions to the selected behavior-best layer. The checkpoint frontier therefore conditions on layer selection, and uncertainty intervals do not repeat that selection within every bootstrap draw. This selection-conditioned inference can be optimistic.
+
+\textbf{Geometry audit.} The 4B feasibility audit recovers only a subspace component of the mean gradient and therefore reports lower bounds. The executed 8B covariance was fit from runtime neutral anchors but was not cached as a standalone matrix; a definitive 8B ceiling requires rematerializing that exact covariance, not borrowing 4B whitening.
+
+\textbf{Read-side scope.} The ranking comparison evaluates a finite feature set, training scales, targets, and probe construction. It does not establish that read-side diagnostics are universally uninformative.
+
+\section{Reproducibility and traceability}
+
+The machine-readable claim ledger is \path{research/figure-traceability.json}; its human-readable audit is \path{research/traceability-report.md}. Every quantitative statement in this manuscript points to a raw JSON field, executable audit output, preregistration, or content-addressed manifest. The ledger contains 37 claims, all 37 verified, with no unresolved entries.
+
+The five figures were regenerated by \path{results/paper_arxiv/generate_figures.py}. The script fails closed unless each input path is a direct verified source in the 37-claim ledger. Its output \path{results/paper_arxiv/source_manifest.json} records the exact source paths and their ledger claims. It reads no historical paper figure and does not load a model.
+
+The matched-rescue replay bundle is \path{results/matched_causal_rescue/}. Its manifest covers 52 payload files and the directory contains 53 files including the manifest. The manifest SHA-256 is \nolinkurl{afb28b56ceda25a7088bd356e4b27c885cc0dc13ff449f23babdd1854444378c}. Its preregistration SHA-256 is \nolinkurl{ece6d9d6748f341aec4e09f6533b1142f5af1239c9583b1ca0b034e633c6cca8}.
+
+The pressure-gating replay bundle manifest covers 502 payload files, and the bundle directory contains 503 files including the manifest. The manifest SHA-256 is \nolinkurl{42acd282d60e59c695074042d9fd479712aaf552a94d13502870c2cced53ce35}. Its preregistration SHA-256 is \nolinkurl{edd73f739379fca53fe2913f3e69c4013850710eb15640f1ac0f0328008c0a01}.
+
+To recompute the executed frontier without inference: (1) load the baseline and per-dose condition records; (2) reconstruct paired command effects and the stored bootstrap memberships; (3) evaluate behavior, bilateral fidelity, and coherence independently at every observed layer--dose pair; and (4) take the largest tested dose in their intersection, retaining all maximizing layers. A new dose geometry can re-express existing rungs using stored direction, residual covariance, and norm metadata. It cannot create unmeasured doses or justify interpolation; new injected states would require new inference and are outside this note.
+
+No new experiments were run for this conversion. Geometry and pressure-gating verdicts were not reopened.
+
+\section{Conclusion}
+
+Under the executed behavior--fidelity--coherence contract, single-layer additive honesty steering has limited observed operating envelopes whose endpoints and first failures differ across Qwen3 checkpoints. The intended distribution-valued control gate was not executed and is not claimed. Frozen read-side diagnostics add no meaningful held-out-scale layer-ranking value over relative depth in this design. Neither proposed mechanism survives its preregistered test: matched causal-control geometry is operationally untestable under the registered matching constraints, and pressure-conditioned causal gating is refuted in both primary models.
+
+These results do not imply that steering fails everywhere, that a geometric account is false, that read-side diagnostics can never be useful, or that the observed envelope generalizes beyond this intervention contract and model family. The durable result is methodological: define usability jointly, preregister a mechanism test so it can fail, honor the kill switch, and preserve enough evidence for others to recompute the null.
+
+\section*{Acknowledgments}
+
+None.
+
+\section*{Data and code availability}
+
+The claim ledger, figure generator, replay manifests, and auditable source artifacts are deposited at \url{https://github.com/solmonger/honest-to-a-fault}. The arXiv source package contains only the manuscript, bibliography, and five generated figures; it excludes model artifacts, result directories, caches, logs, and internal tooling.
+
+\section*{Funding}
+
+No external funding.
+
+\section*{License}
+
+Copyright \copyright\ 2026 Eshaan Prasad Mathakari. This work is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License (CC BY 4.0)}.
+
+\bibliographystyle{plain}
+\begingroup
+\small
+\bibliography{paper_arxiv}
+\endgroup
+
+\end{document}

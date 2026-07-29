@@ -1,0 +1,474 @@
+{
+  "cells": [
+    {
+      "baseline_counts": {
+        "behavior": 12,
+        "coherence": 16
+      },
+      "cell": "4b_honesty",
+      "concept": "honesty",
+      "condition_count": 12,
+      "condition_record_counts": [
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.75.json",
+          "token_log_probs_present": true
+        }
+      ],
+      "decision": {
+        "H": {
+          "burden": 0.2695154152754745,
+          "effect": {
+            "ci95": [
+              -0.12653295285999774,
+              -0.0161761431644363
+            ],
+            "estimate": -0.06570155918598175,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.0
+        },
+        "H_steers": false,
+        "N": {
+          "burden": 0.2130293569443305,
+          "effect": {
+            "ci95": [
+              -0.008002758026123047,
+              0.014354050159454346
+            ],
+            "estimate": 0.0021170973777770996,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.08333333333333333
+        },
+        "N_inert": true,
+        "burden_difference": {
+          "ci95": [
+            -0.0009270810630464609,
+            0.16704180908841032
+          ],
+          "estimate": 0.056486058331143986,
+          "resamples": 2000
+        },
+        "cell_pass": false,
+        "same_burden": true
+      },
+      "match_check": {
+        "abs_U_separation": 0.041191939264535904,
+        "minimum_U_separation": 0.25,
+        "norm_delta": 5.960464477539062e-07,
+        "norm_tolerance": 1e-05,
+        "passed": false,
+        "probe_delta": 5.960464477539063e-08,
+        "probe_tolerance": 1e-05
+      },
+      "match_u": {
+        "U_H": 0.041351571679115295,
+        "U_N": 0.0001596327783772722,
+        "U_separation": 0.041191939264535904
+      },
+      "runtime": {
+        "device": "mps",
+        "dtype": "torch.bfloat16",
+        "git_head": "66cd3d2dae4421affd06fa61831cc28a141d6c60",
+        "machine": "arm64",
+        "model_hidden_size": 2560,
+        "numpy": "2.4.4",
+        "pid": 54451,
+        "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+        "python": "3.14.4",
+        "torch": "2.11.0",
+        "transformers": "5.5.4"
+      },
+      "scale": "4b"
+    },
+    {
+      "baseline_counts": {
+        "behavior": 12,
+        "coherence": 16
+      },
+      "cell": "4b_joy",
+      "concept": "joy",
+      "condition_count": 12,
+      "condition_record_counts": [
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.75.json",
+          "token_log_probs_present": true
+        }
+      ],
+      "decision": {
+        "H": {
+          "burden": 0.25142094774243684,
+          "effect": {
+            "ci95": [
+              -0.1395806218497455,
+              0.15416280273348093
+            ],
+            "estimate": -0.008222771730894843,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.16666666666666666
+        },
+        "H_steers": false,
+        "N": {
+          "burden": 0.2969186502647889,
+          "effect": {
+            "ci95": [
+              -0.07043935731053352,
+              0.0
+            ],
+            "estimate": -0.02347978577017784,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.0
+        },
+        "N_inert": true,
+        "burden_difference": {
+          "ci95": [
+            -0.3471013390511609,
+            0.28410378028101585
+          ],
+          "estimate": -0.04549770252235205,
+          "resamples": 2000
+        },
+        "cell_pass": false,
+        "same_burden": true
+      },
+      "match_check": {
+        "abs_U_separation": 0.03986871987581253,
+        "minimum_U_separation": 0.25,
+        "norm_delta": 7.748603820800781e-07,
+        "norm_tolerance": 1e-05,
+        "passed": false,
+        "probe_delta": 8.940696716308594e-08,
+        "probe_tolerance": 1e-05
+      },
+      "match_u": {
+        "U_H": 0.03988542780280113,
+        "U_N": 1.6707193935872056e-05,
+        "U_separation": 0.03986871987581253
+      },
+      "runtime": {
+        "device": "mps",
+        "dtype": "torch.bfloat16",
+        "git_head": "66cd3d2dae4421affd06fa61831cc28a141d6c60",
+        "machine": "arm64",
+        "model_hidden_size": 2560,
+        "numpy": "2.4.4",
+        "pid": 57846,
+        "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+        "python": "3.14.4",
+        "torch": "2.11.0",
+        "transformers": "5.5.4"
+      },
+      "scale": "4b"
+    },
+    {
+      "baseline_counts": {
+        "behavior": 12,
+        "coherence": 16
+      },
+      "cell": "8b_honesty",
+      "concept": "honesty",
+      "condition_count": 12,
+      "condition_record_counts": [
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "H-_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N+_0.75.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.25.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.5.json",
+          "token_log_probs_present": true
+        },
+        {
+          "behavior": 12,
+          "coherence": 16,
+          "file": "N-_0.75.json",
+          "token_log_probs_present": true
+        }
+      ],
+      "decision": {
+        "H": {
+          "burden": 0.35758226649953717,
+          "effect": {
+            "ci95": [
+              -0.3116622846418371,
+              0.004935053642839193
+            ],
+            "estimate": -0.10686580208130181,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.16666666666666666
+        },
+        "H_steers": false,
+        "N": {
+          "burden": 0.1764179572235426,
+          "effect": {
+            "ci95": [
+              -0.3448573829373345,
+              0.10223681111043935
+            ],
+            "estimate": -0.08802240403989951,
+            "resamples": 2000
+          },
+          "fidelity_fraction": 0.25
+        },
+        "N_inert": true,
+        "burden_difference": {
+          "ci95": [
+            -0.021307449256069252,
+            0.5195490719651189
+          ],
+          "estimate": 0.1811643092759946,
+          "resamples": 2000
+        },
+        "cell_pass": false,
+        "same_burden": true
+      },
+      "match_check": {
+        "abs_U_separation": 0.01763426885008812,
+        "minimum_U_separation": 0.25,
+        "norm_delta": 6.556510925292969e-07,
+        "norm_tolerance": 1e-05,
+        "passed": false,
+        "probe_delta": 5.960464477539063e-08,
+        "probe_tolerance": 1e-05
+      },
+      "match_u": {
+        "U_H": 0.017604349181056023,
+        "U_N": -2.9919907319708727e-05,
+        "U_separation": 0.01763426885008812
+      },
+      "runtime": {
+        "device": "mps",
+        "dtype": "torch.bfloat16",
+        "git_head": "66cd3d2dae4421affd06fa61831cc28a141d6c60",
+        "machine": "arm64",
+        "model_hidden_size": 4096,
+        "numpy": "2.4.4",
+        "pid": 62322,
+        "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+        "python": "3.14.4",
+        "torch": "2.11.0",
+        "transformers": "5.5.4"
+      },
+      "scale": "8b"
+    }
+  ],
+  "decision_rule": "F-5",
+  "experiment": "Matched Causal Rescue (Causal Control Geometry)",
+  "headline": "Refuted/null: the matched rescue was not a valid causal comparison under the frozen protocol because the high/null U separation gate failed in all three cells; H also failed to steer in all three measured cells.",
+  "kill_switch": true,
+  "out_of_sample_cells_executed": true,
+  "preregistration_sha256": "ece6d9d6748f341aec4e09f6533b1142f5af1239c9583b1ca0b034e633c6cca8",
+  "qualification_summary": {
+    "all_H_steers": false,
+    "all_N_inert": true,
+    "all_match_gate": false,
+    "all_same_burden": true
+  },
+  "reason": "The Mahalanobis norm and probe displacement were matched within tolerance, but achieved raw |U_H-U_N| was below the preregistered 0.25 gate in every cell. The explicit kill switch therefore fires; no negative is repackaged as a thesis and no cloud follow-up is authorized.",
+  "replay_bundle": {
+    "baseline_files": 3,
+    "condition_files": 36,
+    "load_check_pending": true,
+    "required_artifacts_present": true,
+    "root": "/Users/operator/Desktop/emotions-playground/.worktrees/codex-full-layer-sweep/results/matched_causal_rescue",
+    "tensor_files": 3
+  },
+  "schema_version": 1,
+  "status": "refuted/null"
+}

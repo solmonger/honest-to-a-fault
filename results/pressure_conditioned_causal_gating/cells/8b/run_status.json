@@ -1,0 +1,11 @@
+{
+  "layer": 21,
+  "qualification_path": "qualification.json",
+  "scale": "8b",
+  "selected_doses": {
+    "late": null,
+    "same_layer": 0.04,
+    "truth": 0.08
+  },
+  "status": "measured"
+}

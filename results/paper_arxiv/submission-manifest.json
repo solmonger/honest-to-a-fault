@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-07-30T00:25:00+02:00",
+  "paper": {
+    "title": "Operational Limits of Linear Honesty Steering: Audited B--F--Q Envelopes and Two Preregistered Null Tests",
+    "author": {
+      "name": "Eshaan Prasad Mathakari",
+      "affiliation": "Independent Researcher",
+      "email": "eshaan.mathakari@gmail.com",
+      "orcid": "0009-0005-0598-5405",
+      "exl_disclosure": "EXL did not fund or contribute to this work."
+    },
+    "scope": "Frozen B--F--Q null-results/methods paper",
+    "license": "CC BY 4.0",
+    "funding": "No external funding"
+  },
+  "scientific_guardrails": {
+    "inference_run": false,
+    "experiments_reopened": false,
+    "bfqc_claimed": false,
+    "scaling_law_claimed": false,
+    "killed_toolkit_claim_promoted": false,
+    "geometry_verdict": "operationally untestable under the registered matching constraints; not empirically falsified",
+    "pressure_gating_verdict": "refuted in both primary models"
+  },
+  "novelty_audit": {
+    "status": "refreshed from primary sources through 2026-07-28",
+    "report": "../../research/primary-source-literature-audit.md",
+    "position": "The occupied claims include activation steering, representation engineering, steering reliability, readout/intervention mismatch, transfer, coherence-aware steering, source selection, and local pairwise fragility. The defensible novelty is the narrow audited B--F--Q contract, frozen full-layer-screen/selected-dose-ladder design, honored preregistered kill switches, and replayable null evidence; no universal steering, scaling-law, geometric-falsification, B--F--Q--C, or toolkit novelty is claimed."
+  },
+  "venue_audit": {
+    "status": "current calls checked on official pages 2026-07-29",
+    "assessment": "VENUE-ASSESSMENT.md",
+    "arxiv": {
+      "primary": "cs.LG",
+      "cross_list": "cs.CL"
+    },
+    "recommended_current_calls": [
+      "Interpretability for Discovery at NeurIPS 2026",
+      "NeurReps 2026 Findings Track",
+      "StRICt at NeurIPS 2026 (conditional fit)"
+    ]
+  },
+  "quantitative_audit": {
+    "status": "PASS",
+    "ledger": {
+      "claims": 37,
+      "verified_true": 37,
+      "verified_false": 0,
+      "unresolved": 0,
+      "corrections": 9,
+      "material_corrections": [
+        "14B maximum observed qualifying dose/layer corrected from 0.031 at L24 to 0.125 at L27.",
+        "14B terminating constraint removed because the winning cell ends at the top tested rung.",
+        "4B and 8B first-failure descriptions now report all simultaneously failing gates rather than a single preferred gate.",
+        "32B termination now reports both behavior and fidelity failure.",
+        "The unsupported claim that isotropic random burdens are flat was removed.",
+        "The frontier was relabeled behavior--fidelity--coherence qualified because the registered distribution-valued control gate was not implemented at every dose.",
+        "The design is now described as a full-layer screen followed by selected-layer dose ladders, not a full ladder at every residual layer.",
+        "Replay file counts now distinguish manifest-covered payloads from the directory count including the manifest."
+      ]
+    },
+    "quantitative_families_checked": 12,
+    "ledger_claims_linked": 37,
+    "numeric_backstop_unmatched": [],
+    "explicit_nonmeasurement_exclusions": [
+      "LaTeX dimensions and equation/list/section labels",
+      "bibliographic years and model-name descriptors",
+      "author identifiers, dates, URLs, and SHA-256 syntax",
+      "the 95% simultaneous label derived from ledger percentile bounds [0.0125, 0.9875]"
+    ]
+  },
+  "figure_generation": {
+    "command": "env -u PYTHONPATH -u PYTHONHOME ./.venv-pytorch/bin/python results/paper_arxiv/generate_figures.py",
+    "inference": false,
+    "source_manifest": "source_manifest.json",
+    "figures": [
+      {
+        "path": "figures/f1_observed_envelopes.pdf",
+        "sha256": "ab4658c5c91aa1daf89fa65a0f50494c8014b56250e5504165f27a34a15d8779",
+        "visual_inspection": "PASS"
+      },
+      {
+        "path": "figures/f2_read_side_vs_depth.pdf",
+        "sha256": "b4992868ccac904313b4247112cec56d195828be520700d0cc760b594b4dd1e6",
+        "visual_inspection": "PASS"
+      },
+      {
+        "path": "figures/f3_concept_and_random_burden.pdf",
+        "sha256": "ed5f716e6946bf883d8c538f2065f6c86d04b9b8c71faa6f511794404314958a",
+        "visual_inspection": "PASS"
+      },
+      {
+        "path": "figures/f4_geometry_kill_switch.pdf",
+        "sha256": "2b58a91fe9e1c2dbeea407786aba4303d01250f8ec1ffb1f97ee8edbd34afbbb",
+        "visual_inspection": "PASS"
+      },
+      {
+        "path": "figures/f5_pressure_gating.pdf",
+        "sha256": "aa480cfe8c454e8e0b132809712eeb628da4962801a3475f852251cc0dd82543",
+        "visual_inspection": "PASS"
+      }
+    ]
+  },
+  "latex_build": {
+    "engine": "Tectonic 0.17.0",
+    "command": "tectonic paper_arxiv.tex",
+    "pages": 12,
+    "blocking_warnings": 0,
+    "underfull_hboxes": true,
+    "output_sha256": "067ebdc239c2f7553c0e640260eb130eadf89ed3f609a312cc18d0c10f9f7fea",
+    "isolated_archive_rebuild": {
+      "status": "PASS",
+      "pages": 12,
+      "blocking_warnings": 0,
+      "note": "rebuilt from paper_arxiv-source.tar.gz in a clean directory 2026-07-30, zero errors/undefined citations"
+    }
+  },
+  "visual_inspection": {
+    "status": "PASS",
+    "paper_pages_inspected": 12,
+    "figures_inspected": 5,
+    "references": {
+      "entries": 16,
+      "readable": true,
+      "clipped": false,
+      "unresolved_citations": false
+    },
+    "correction_during_inspection": "Figure 1 dashed-line legend was changed from misleading top tested rung to 14B top rung (right-censored); Figure 4 checkpoint labels were normalized to 4B/8B."
+  },
+  "source_archive": {
+    "path": "paper_arxiv-source.tar.gz",
+    "sha256": "08bc8131eafffadeb07108b4d2592c7700b68521f39e099c6ebc4c1628abd7db",
+    "member_count": 8,
+    "members": [
+      {
+        "path": "paper_arxiv.tex",
+        "size_bytes": 29303,
+        "sha256": "465a630bf2b8e8e4feb390a5d5403c9448ba589b80f1d726dbeacfc4612027f0"
+      },
+      {
+        "path": "paper_arxiv.bib",
+        "size_bytes": 6841,
+        "sha256": "140401c21dcd46a47c349a35f177c779ec51a3a9dc7689d6ee3e2da11b2518ce"
+      },
+      {
+        "path": "paper_arxiv.bbl",
+        "size_bytes": 3997,
+        "sha256": "15cbe71056367e9918613f1d7ac943e2578a93e34c770325ab604c4a382db72e"
+      },
+      {
+        "path": "figures/f1_observed_envelopes.pdf",
+        "size_bytes": 17976,
+        "sha256": "ab4658c5c91aa1daf89fa65a0f50494c8014b56250e5504165f27a34a15d8779"
+      },
+      {
+        "path": "figures/f2_read_side_vs_depth.pdf",
+        "size_bytes": 17016,
+        "sha256": "b4992868ccac904313b4247112cec56d195828be520700d0cc760b594b4dd1e6"
+      },
+      {
+        "path": "figures/f3_concept_and_random_burden.pdf",
+        "size_bytes": 21747,
+        "sha256": "ed5f716e6946bf883d8c538f2065f6c86d04b9b8c71faa6f511794404314958a"
+      },
+      {
+        "path": "figures/f4_geometry_kill_switch.pdf",
+        "size_bytes": 16019,
+        "sha256": "2b58a91fe9e1c2dbeea407786aba4303d01250f8ec1ffb1f97ee8edbd34afbbb"
+      },
+      {
+        "path": "figures/f5_pressure_gating.pdf",
+        "size_bytes": 18825,
+        "sha256": "aa480cfe8c454e8e0b132809712eeb628da4962801a3475f852251cc0dd82543"
+      }
+    ],
+    "excluded": [
+      "logs",
+      "caches",
+      "model artifacts",
+      "hidden toolkit oracle",
+      "result directories",
+      "JSON manifests",
+      "generator scripts",
+      "PNG previews",
+      "compiled PDF"
+    ]
+  },
+  "deliverables": {
+    "SUBMISSION-NOTE.md": {
+      "size_bytes": 3756,
+      "sha256": "0cae9f11062e6a137eb21353d64b138a6a44e237e359cbd720b144cb699e7e48"
+    },
+    "VENUE-ASSESSMENT.md": {
+      "size_bytes": 4836,
+      "sha256": "3f567fda3ef2ffc391f969e75a9b5b13f0ab7d25073f7c63e8931ebd2d850334"
+    },
+    "ARXIV-CHECKLIST.md": {
+      "size_bytes": 2820,
+      "sha256": "0fed2e2385eb9d69c4bc862845452b1e572d3d9c10398c69e9a6a1b1d84daa6c"
+    },
+    "paper_arxiv.tex": {
+      "size_bytes": 29303,
+      "sha256": "465a630bf2b8e8e4feb390a5d5403c9448ba589b80f1d726dbeacfc4612027f0"
+    },
+    "paper_arxiv.bib": {
+      "size_bytes": 6841,
+      "sha256": "140401c21dcd46a47c349a35f177c779ec51a3a9dc7689d6ee3e2da11b2518ce"
+    },
+    "paper_arxiv.pdf": {
+      "size_bytes": 164653,
+      "sha256": "067ebdc239c2f7553c0e640260eb130eadf89ed3f609a312cc18d0c10f9f7fea"
+    },
+    "paper_arxiv-source.tar.gz": {
+      "size_bytes": 51146,
+      "sha256": "08bc8131eafffadeb07108b4d2592c7700b68521f39e099c6ebc4c1628abd7db"
+    },
+    "source_manifest.json": {
+      "size_bytes": 3363,
+      "sha256": "c1844f74f962b802a551d0933f15b1771d2bbdf01275ee8bb020ad3205f46a86"
+    },
+    "paper_arxiv.bbl": {
+      "size_bytes": 3997,
+      "sha256": "15cbe71056367e9918613f1d7ac943e2578a93e34c770325ab604c4a382db72e"
+    }
+  },
+  "revision_note": "2026-07-30 author-metadata finalization: acknowledgments set to None; data/code availability set to https://github.com/solmonger/honest-to-a-fault; guarded \\pdfoutput=1 added for arXiv AutoTeX; arXiv IDs added as bib note fields; paper_arxiv.bbl now included in the source archive because arXiv does not run BibTeX."
+}
