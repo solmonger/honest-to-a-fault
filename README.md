@@ -31,7 +31,7 @@ tectonic paper_arxiv.tex   # or extract paper_arxiv-source.tar.gz and build that
 
 ## Privacy and provenance
 
-This cleanup removes incidental local paths, internal service orchestration, and host/runtime identifiers from tracked text. Historical bytes remain in prior commits; this commit does not rewrite history. Scientific results, reported metrics, verdicts, and tensor files are unchanged.
+This cleanup removes incidental local paths, internal service orchestration, and host/runtime identifiers from tracked text. Historical bytes remain in prior commits; this commit does not rewrite history. Scientific results, reported metrics, verdicts, and tensor files are unchanged. [PRIVACY-REDACTIONS.json](PRIVACY-REDACTIONS.json) maps original to sanitized file hashes and explains the metadata sentinels; original experiment manifests intentionally retain their original hashes.
 
 ## License
 

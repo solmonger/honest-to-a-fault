@@ -85,10 +85,10 @@
     }
   ],
   "health": {
-    "REDACTED_RUNTIME_PORT_1": {
+    "1": {
       "status": "ok"
     },
-    "REDACTED_RUNTIME_PORT_2": {
+    "2": {
       "embed_ok": true,
       "lancedb_rows": 63512,
       "probe_age_s": null,
@@ -96,8 +96,8 @@
       "reranker_loaded": false,
       "status": "ok"
     },
-    "REDACTED_RUNTIME_PORT_3": {
-      "device": "REDACTED_RUNTIME_IDENTIFIER",
+    "3": {
+      "device": "mps",
       "memory": {
         "allocated_gb": 8.04
       },
@@ -108,13 +108,13 @@
   },
   "restoration_verified": true,
   "schema_version": 1,
-  "resource_lease": {
+  "stopped_ports": [
+    1,
+    2,
+    3
+  ],
+  "shed_lease": {
     "armed": true,
     "cleared": true
-  },
-  "stopped_ports": [
-    "REDACTED_RUNTIME_PORT",
-    "REDACTED_RUNTIME_PORT",
-    "REDACTED_RUNTIME_PORT"
-  ]
+  }
 }

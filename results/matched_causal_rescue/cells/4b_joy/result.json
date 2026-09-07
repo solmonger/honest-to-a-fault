@@ -112,12 +112,12 @@
   "runtime": {
     "device": "mps",
     "dtype": "torch.bfloat16",
-    "git_head": "REDACTED_RUNTIME_IDENTIFIER",
-    "machine": "REDACTED_RUNTIME_IDENTIFIER",
+    "git_head": "66cd3d2dae4421affd06fa61831cc28a141d6c60",
+    "machine": "arm64",
     "model_hidden_size": 2560,
     "numpy": "2.4.4",
-    "pid": "REDACTED_RUNTIME_IDENTIFIER",
-    "platform": "REDACTED_RUNTIME_IDENTIFIER",
+    "pid": 0,
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
     "python": "3.14.4",
     "torch": "2.11.0",
     "transformers": "5.5.4"

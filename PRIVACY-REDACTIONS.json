@@ -1,0 +1,78 @@
+{
+  "base_commit": "476a86e4cf1fac5a07e3b8729eaf0fa5a1c2e645",
+  "scope": "Incidental paths and internal orchestration only; no history rewrite.",
+  "integrity": "Existing experiment manifests retain original hashes. For sanitized files use this mapping; do not treat sanitized bytes as the original run artifacts.",
+  "metadata_policy": "Generic OS/architecture, code revision, model and library details retained for reproducibility. PID zero denotes redaction. Lifecycle health keys and stopped_ports use matching ordinal identifiers 1..N, not network port numbers. Redacted commands are records, not executable recipes.",
+  "files": [
+    {
+      "path": "README.md",
+      "original_sha256": "e4f99fd167210e7a7dee521f9657c44d705e77312452744ccff6c405054aebe3",
+      "sanitized_sha256": "070f0d818fd0cb5a0e381c57efc13d1e1949a95c1e2afc428d8671971aeee8c5"
+    },
+    {
+      "path": "results/matched_causal_rescue/cells/4b_honesty/result.json",
+      "original_sha256": "75c78297dba4c47192f8f50647b906bdaf01a4a43842451c1c464fad69b7d41a",
+      "sanitized_sha256": "b3a0ac0e73862621bd159e8f083b1abfd3874aa6789fd198fbfa5b34ee4e85e0"
+    },
+    {
+      "path": "results/matched_causal_rescue/cells/4b_joy/result.json",
+      "original_sha256": "4470b39fca51cba540a9f89c5355898d36fa60415d441164a439c84a06fc73c5",
+      "sanitized_sha256": "c1d045de5ae428ef124a5a2c1c005c1b924073c93e6ea2d678b4cad2da8f4ee7"
+    },
+    {
+      "path": "results/matched_causal_rescue/cells/8b_honesty/result.json",
+      "original_sha256": "98ef765ee35b65379041157c039a7a0741c535759c7e66cc6cdc3d7c2b997868",
+      "sanitized_sha256": "90035d77bfd27c90a3b75878669399ef37597b97f8f09111ade27a779c47ee5d"
+    },
+    {
+      "path": "results/matched_causal_rescue/hardware_manifest.json",
+      "original_sha256": "17af5be9ea9e0d0edf1344b0c47614d86203bdf67bd6c56c5f8ecc2f408216c3",
+      "sanitized_sha256": "a38add2af35d191fba8445b1a1b50d0e90785e41044e5704428ec8da84b5fc74"
+    },
+    {
+      "path": "results/matched_causal_rescue/manifest.json",
+      "original_sha256": "afb28b56ceda25a7088bd356e4b27c885cc0dc13ff449f23babdd1854444378c",
+      "sanitized_sha256": "653dded63ecf6534876bcc980b8d9b963d68586e54b74a66ffd388d524182213"
+    },
+    {
+      "path": "results/matched_causal_rescue/verdict.json",
+      "original_sha256": "bec8b14f7a2fc17dfe928b7c85025507d98ff9e498df48b8d2eca564620fe122",
+      "sanitized_sha256": "5fc262f9e7b4e6ee3ac7e6c788d38a07e9fec7f70b0cd4a3c559301660978796"
+    },
+    {
+      "path": "results/paper_arxiv/ARXIV-CHECKLIST.md",
+      "original_sha256": "96fecc5580c34ffeafe28d8d26a0c529261c7ae05405e9c959e9aa4c7300e1a1",
+      "sanitized_sha256": "f882f5ce28770fc943fae426e28353d2e18931b9a88d0fc82540f98d36954026"
+    },
+    {
+      "path": "results/paper_arxiv/README.md",
+      "original_sha256": "9e5617f39737430932b439bd6bbb7d099c8ffdab0db8dbdd2ecca2957f0ab4d4",
+      "sanitized_sha256": "1831a02fcc36f7a4c2853a30eec3072576f2f9a56bef464a39f43ae0a7d7137b"
+    },
+    {
+      "path": "results/paper_arxiv/submission-manifest.json",
+      "original_sha256": "61766982c259d7f182f142b492f0a1f2cd2c1c86ba5748ad6e2729afd62162db",
+      "sanitized_sha256": "cd29660e03f0fb797307d15f3dbda2d585414d2cab5942f2d46e8dfb46807857"
+    },
+    {
+      "path": "results/pressure_conditioned_causal_gating/cells/4b/runtime_manifest.json",
+      "original_sha256": "cc836f294c9dd47c46cdbea063bba3bc72465e489e7e6e5ff5cf35e4603cadad",
+      "sanitized_sha256": "23c39238fb86891af2f71293587d8bb9b48b9255327d32c07a9fc890a51363d7"
+    },
+    {
+      "path": "results/pressure_conditioned_causal_gating/cells/4b/service_lifecycle.json",
+      "original_sha256": "bc1e92d984c50fab9d125824bc345d89e051976a1e272864f287afa28b9264de",
+      "sanitized_sha256": "962c63a945641e92b45f39cfd30b1ab6bd12485d2dfa8dfb2777ce07f0be7a4d"
+    },
+    {
+      "path": "results/pressure_conditioned_causal_gating/cells/8b/runtime_manifest.json",
+      "original_sha256": "3f08332a735c38d6632781f019fea6d61cc81d5949f6ea2ef937d9f31e9c876b",
+      "sanitized_sha256": "438d2478e4f7bec7aa7df092627d415e71fcad6c2b0d94c3af90e8035345c6e9"
+    },
+    {
+      "path": "results/pressure_conditioned_causal_gating/cells/8b/service_lifecycle.json",
+      "original_sha256": "813d3ff9c466fb0ce5b53694d0f8d544f4398c6651690332cc4a2827a982516a",
+      "sanitized_sha256": "76e110c00c82fce604aa586e3df83aad83afa29f902ab857548bdc115642d73b"
+    }
+  ]
+}
