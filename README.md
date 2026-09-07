@@ -29,6 +29,10 @@ cd results/paper_arxiv
 tectonic paper_arxiv.tex   # or extract paper_arxiv-source.tar.gz and build that
 ```
 
+## Privacy and provenance
+
+This cleanup removes incidental local paths, internal service orchestration, and host/runtime identifiers from tracked text. Historical bytes remain in prior commits; this commit does not rewrite history. Scientific results, reported metrics, verdicts, and tensor files are unchanged.
+
 ## License
 
 Paper and artifacts © 2026 Eshaan Prasad Mathakari, released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

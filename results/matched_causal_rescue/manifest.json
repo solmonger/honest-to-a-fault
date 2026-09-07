@@ -53,6 +53,6 @@
     "tensors/8b_honesty_vectors.pt": "a5bd1a38b9fb8c33b185a143b550aea1a532c8e104b0d2a06e4a63d1e972047b",
     "verdict.json": "bec8b14f7a2fc17dfe928b7c85025507d98ff9e498df48b8d2eca564620fe122"
   },
-  "root": "/Users/operator/Desktop/emotions-playground/.worktrees/codex-full-layer-sweep/results/matched_causal_rescue",
+  "root": "results/matched_causal_rescue",
   "schema_version": 1
 }

@@ -2,15 +2,15 @@
   "commands": [
     {
       "argv": [
-        "/Users/operator/Desktop/emotions-playground/.venv-pytorch/bin/python",
-        "/Users/operator/openclaw-infra/scripts/lib/shed_lease.py",
+        "REDACTED_LOCAL_PATH",
+        "REDACTED_LOCAL_PATH",
         "arm",
         "--labels",
-        "com.openclaw.llama-embedding,com.openclaw.rag-server,com.openclaw.emotions-playground",
+        "REDACTED_INTERNAL_SERVICE",
         "--minutes",
         "240",
         "--owner",
-        "emotions-playground step11_8b_onset",
+        "REDACTED_INTERNAL_IDENTIFIER",
         "--reason",
         "8B onset run reserves unified memory"
       ],
@@ -19,35 +19,35 @@
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootout",
-        "gui/502/com.openclaw.llama-embedding"
+        "REDACTED_INTERNAL_SERVICE"
       ],
       "returncode": 0,
       "stderr": ""
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootout",
-        "gui/502/com.openclaw.rag-server"
+        "REDACTED_INTERNAL_SERVICE"
       ],
       "returncode": 0,
       "stderr": ""
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootout",
-        "gui/502/com.openclaw.emotions-playground"
+        "REDACTED_INTERNAL_SERVICE"
       ],
       "returncode": 0,
       "stderr": ""
     },
     {
       "argv": [
-        "/Users/operator/Desktop/emotions-playground/.venv-pytorch/bin/python",
-        "/Users/operator/openclaw-infra/scripts/lib/shed_lease.py",
+        "REDACTED_LOCAL_PATH",
+        "REDACTED_LOCAL_PATH",
         "clear"
       ],
       "returncode": 0,
@@ -55,50 +55,50 @@
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootstrap",
-        "gui/502",
-        "/Users/operator/Library/LaunchAgents/com.openclaw.llama-embedding.plist"
+        "REDACTED_RUNTIME_IDENTIFIER",
+        "REDACTED_LOCAL_PATH"
       ],
       "returncode": 5,
       "stderr": "Bootstrap failed: 5: Input/output error\nTry re-running the command as root for richer errors."
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "kickstart",
         "-k",
-        "gui/502/com.openclaw.llama-embedding"
+        "REDACTED_INTERNAL_SERVICE"
       ],
       "returncode": 0,
       "stderr": ""
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootstrap",
-        "gui/502",
-        "/Users/operator/Library/LaunchAgents/com.openclaw.rag-server.plist"
+        "REDACTED_RUNTIME_IDENTIFIER",
+        "REDACTED_LOCAL_PATH"
       ],
       "returncode": 0,
       "stderr": ""
     },
     {
       "argv": [
-        "launchctl",
+        "REDACTED_INTERNAL_COMMAND",
         "bootstrap",
-        "gui/502",
-        "/Users/operator/Library/LaunchAgents/com.openclaw.emotions-playground.plist"
+        "REDACTED_RUNTIME_IDENTIFIER",
+        "REDACTED_LOCAL_PATH"
       ],
       "returncode": 0,
       "stderr": ""
     }
   ],
   "health": {
-    "8091": {
+    "REDACTED_RUNTIME_PORT_1": {
       "status": "ok"
     },
-    "8094": {
+    "REDACTED_RUNTIME_PORT_2": {
       "embed_ok": true,
       "lancedb_rows": 63512,
       "probe_age_s": null,
@@ -106,8 +106,8 @@
       "reranker_loaded": false,
       "status": "ok"
     },
-    "8516": {
-      "device": "mps",
+    "REDACTED_RUNTIME_PORT_3": {
+      "device": "REDACTED_RUNTIME_IDENTIFIER",
       "memory": {
         "allocated_gb": 8.04
       },
@@ -118,13 +118,13 @@
   },
   "restoration_verified": true,
   "schema_version": 1,
-  "shed_lease": {
+  "resource_lease": {
     "armed": true,
     "cleared": true
   },
   "stopped_ports": [
-    8091,
-    8094,
-    8516
+    "REDACTED_RUNTIME_PORT",
+    "REDACTED_RUNTIME_PORT",
+    "REDACTED_RUNTIME_PORT"
   ]
 }

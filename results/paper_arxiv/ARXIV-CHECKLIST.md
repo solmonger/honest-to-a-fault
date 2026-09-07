@@ -42,7 +42,7 @@
 
 - [x] Source archive contains one `.tex`, one `.bib`, one `.bbl`, and five figure PDFs
 - [x] No generated paper PDF inside the source archive
-- [x] No logs, caches, `.aux`, `.blg`, `.out`, or `.synctex` files (`.bbl` IS included deliberately — arXiv AutoTeX does not run BibTeX)
+- [x] No logs, caches, `.aux`, `.blg`, `.out`, or `.synctex` files (`.bbl` is included deliberately; current arXiv processing supports bibliography processing and uses the matching uploaded `.bbl` when present.)
 - [x] No result directories or model artifacts
 - [x] No hidden files
 - [x] No figure-generator script or internal toolkit/oracle

@@ -224,5 +224,5 @@
       "sha256": "15cbe71056367e9918613f1d7ac943e2578a93e34c770325ab604c4a382db72e"
     }
   },
-  "revision_note": "2026-07-30 author-metadata finalization: acknowledgments set to None; data/code availability set to https://github.com/solmonger/honest-to-a-fault; guarded \\pdfoutput=1 added for arXiv AutoTeX; arXiv IDs added as bib note fields; paper_arxiv.bbl now included in the source archive because arXiv does not run BibTeX."
+  "revision_note": "2026-07-30 author-metadata finalization: acknowledgments set to None; data/code availability set to https://github.com/solmonger/honest-to-a-fault; guarded \\pdfoutput=1 added for arXiv compatibility; arXiv IDs added as bib note fields; paper_arxiv.bbl now included in the source archive because current arXiv processing supports bibliography processing and uses the matching uploaded .bbl when present."
 }
